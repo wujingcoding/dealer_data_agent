@@ -1,0 +1,86 @@
+"""独立自测。用 FastAPI TestClient 发起真实的本地请求，固定使用离线配置，不需要模型密钥。"""
+import ast
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+from main import app
+from planner.config import ROOT, Settings
+from lab.__main__ import ensure_ready, stop
+from lab.instance import PID
+
+
+def ask(client, question, session=None):
+    """打印最重要的中间变量。前端也能看到同一份数据。"""
+    response = client.post("/api/chat", json={"message": question, "session_id": session})
+    response.raise_for_status()
+    data = response.json()
+    print("\n", question, "→", data["answer"])
+    print("本轮决策", data["decision"])
+    print("执行步骤", data["steps"])
+    print("下轮记住", data["remembered"])
+    return data
+
+
+def basic(client):
+    """验证去重、追问、跨国清空城市、缺条件澄清和覆盖边界。"""
+    first = ask(client, "德国比亚迪有多少家经销商？")
+    assert first["count"] == 2
+    key = first["session_id"]
+    city = ask(client, "只看柏林呢？", key)
+    assert city["count"] == 1 and city["decision"]["changes"] == {"city": "柏林"}
+    other = ask(client, "那法国呢？", key)
+    assert other["count"] == 1 and other["remembered"].get("city") is None
+    assert ask(client, "法国里昂比亚迪有多少家？")["count"] == 0
+    assert ask(client, "德国丰田有多少家？")["status"] == "uncovered"
+    partial = ask(client, "比亚迪有多少家？")
+    assert partial["status"] == "clarification"
+    assert ask(client, "德国", partial["session_id"])["count"] == 2
+    assert ask(client, "德国去年销量")["status"] == "unsupported"
+    assert ask(client, "列出德国比亚迪地址")["table"]["rows"][0][0] == "BYD"
+    assert ask(client, "按城市比较德国比亚迪和名爵")["table"]["columns"] == ["城市", "BYD", "MG"]
+
+
+def database(client):
+    """对比原始服务行和去重数量，检查只读会话。"""
+    from sqlalchemy import text
+
+    store = client.app.state.agent.store
+    with store.engine.connect() as conn:
+        row = conn.execute(text("SELECT CURRENT_USER(), @@transaction_read_only")).one()
+        assert row[0].startswith("dealer_reader@") and row[1] == 1
+    assert ask(client, "意大利有多少家网点？")["count"] == 180
+    assert ask(client, "德国比亚迪售后网点有多少家？")["count"] == 1
+
+
+def readability():
+    """检查当前版本自编 Python 文件的说明以及函数行数。"""
+    folders = [ROOT] + [ROOT / name for name in ("planner", "lab",)]
+    for folder in folders:
+        for path in folder.glob("*.py"):
+            tree = ast.parse(path.read_text(encoding="utf8"))
+            assert ast.get_docstring(tree), path
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                    assert ast.get_docstring(node), (path, node.name)
+                    if not isinstance(node, ast.ClassDef):
+                        assert node.end_lineno - node.lineno < 30, (path, node.name)
+
+
+def main():
+    """通过接口演练当前版本，遇到与预期不一致的结果就报错。"""
+    readability()
+    started_here = not PID.exists()
+    ensure_ready()
+    try:
+        with patch("main.load_settings", return_value=Settings()), TestClient(app) as client:
+            basic(client)
+            database(client)
+    finally:
+        if started_here:
+            stop()
+    print("V2 PASS")
+
+
+if __name__ == "__main__":
+    main()

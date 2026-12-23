@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- 对话、示例和执行记录。FastAPI 提供页面，浏览器加载本地样式、图表与交互脚本。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>经销商数据助手 · Dealer Atlas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/vendor/echarts.min.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header>
+    <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="9" fill="#106859"/>
+      <path d="M7 26V15L17 9L28 15V26M12 25V18L17 15L23 18V25M17.5 20V27" fill="none" stroke="#e2ffca" stroke-width="2.4"/>
+    </svg>
+    <h1>经销商数据助手</h1><span class="brand">DEALER ATLAS</span>
+    <span id="status" role="status">连接中…</span>
+    <button id="reset" disabled>＋ 新建对话</button>
+  </header>
+  <main>
+    <section id="workspace" aria-label="网点问答">
+      <div id="scroll">
+        <div id="intro">
+          <p class="eyebrow">DEALER RESEARCH　/　04</p>
+          <h2>想了解哪个市场的网点？</h2>
+          <p class="muted">选择一个示例直接查询，或在下方输入问题。可继续追问城市、品牌和服务类型。</p>
+          <nav aria-label="快捷问题">
+            <button><small>01　网点统计</small>德国比亚迪有多少家经销商？</button>
+            <button><small>02　城市排名</small><span id="ranking">意大利网点最多的前五个城市</span></button>
+            <button><small>03　知识检索</small>数据未覆盖和零匹配有什么区别？</button>
+            <button><small>04　混合问答</small>德国比亚迪有多少家？如何去重？</button>
+          </nav>
+        </div>
+        <div id="messages" role="log" aria-label="对话历史"></div>
+      </div>
+      <footer>
+        <div class="shortcuts">
+          <button>支持哪些国家？</button><button>按城市比较德国比亚迪和名爵</button><button>只看柏林呢？</button>
+        </div>
+        <form>
+          <input id="question" required maxlength="500" autocomplete="off" aria-label="输入经销商问题" placeholder="问一个关于网点的问题…" disabled>
+          <button id="send" aria-label="发送问题" disabled>发送 ↑</button>
+        </form>
+        <p id="meta">合成教学数据，不能用于真实市场决策</p>
+      </footer>
+    </section>
+    <aside aria-label="学习面板" id="panel">
+      <div class="row"><h2>执行记录</h2><output id="cost"></output></div>
+      <p id="route">发送问题后查看本轮步骤</p>
+      <ol id="steps"></ol>
+      <details id="params" open hidden><summary>查询计划</summary><pre></pre></details>
+      <details id="sql" hidden><summary>查看 SQL</summary><pre></pre></details>
+      <h3>运行环境</h3>
+      <dl id="runtime"></dl>
+    </aside>
+  </main>
+</body>
+</html>
+

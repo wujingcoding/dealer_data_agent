@@ -1,0 +1,31 @@
+{
+  "folders": [
+    {
+      "name": "01 · V1 从一句话到一次查询",
+      "path": "v1_basic_agent"
+    },
+    {
+      "name": "02 · V2 把数据源换成 MySQL",
+      "path": "v2_mysql_agent"
+    },
+    {
+      "name": "03 · V3 让问题选择分析工具",
+      "path": "v3_text_to_sql_agent"
+    },
+    {
+      "name": "04 · V4 让答案带上知识来源",
+      "path": "v4_rag_agent"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.venv": true,
+      "**/.local": true,
+      "**/__pycache__": true,
+      "**/.pytest_cache": true,
+      "**/uv.lock": true
+    },
+    "explorer.compactFolders": false,
+    "workbench.startupEditor": "none"
+  }
+}

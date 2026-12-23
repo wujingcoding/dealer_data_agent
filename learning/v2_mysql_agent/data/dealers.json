@@ -1,0 +1,138 @@
+{
+  "version": "lesson-v2",
+  "as_of": "2026-12-01",
+  "synthetic": true,
+  "coverage": {
+    "DE": [
+      "BYD",
+      "MG"
+    ],
+    "FR": [
+      "BYD",
+      "MG"
+    ],
+    "ES": [
+      "BYD",
+      "MG"
+    ]
+  },
+  "records": [
+    {
+      "outlet_id": "DE-BYD-001",
+      "country_code": "DE",
+      "brand": "BYD",
+      "city": "柏林",
+      "name": "柏林比亚迪样本网点",
+      "address": "演示地址 A",
+      "outlet_type": "sales"
+    },
+    {
+      "outlet_id": "DE-BYD-001",
+      "country_code": "DE",
+      "brand": "BYD",
+      "city": "柏林",
+      "name": "柏林比亚迪样本网点",
+      "address": "演示地址 A",
+      "outlet_type": "service"
+    },
+    {
+      "outlet_id": "DE-BYD-002",
+      "country_code": "DE",
+      "brand": "BYD",
+      "city": "汉堡",
+      "name": "汉堡比亚迪样本网点",
+      "address": "演示地址 B",
+      "outlet_type": "sales"
+    },
+    {
+      "outlet_id": "DE-MG-001",
+      "country_code": "DE",
+      "brand": "MG",
+      "city": "柏林",
+      "name": "柏林名爵样本网点",
+      "address": "演示地址 C",
+      "outlet_type": "sales"
+    },
+    {
+      "outlet_id": "DE-MG-002",
+      "country_code": "DE",
+      "brand": "MG",
+      "city": "慕尼黑",
+      "name": "慕尼黑名爵样本网点",
+      "address": "演示地址 D",
+      "outlet_type": "service"
+    },
+    {
+      "outlet_id": "FR-BYD-001",
+      "country_code": "FR",
+      "brand": "BYD",
+      "city": "巴黎",
+      "name": "巴黎比亚迪样本网点",
+      "address": "演示地址 E",
+      "outlet_type": "sales"
+    },
+    {
+      "outlet_id": "FR-MG-001",
+      "country_code": "FR",
+      "brand": "MG",
+      "city": "里昂",
+      "name": "里昂名爵样本网点",
+      "address": "演示地址 F",
+      "outlet_type": "sales"
+    },
+    {
+      "outlet_id": "ES-BYD-0",
+      "country_code": "ES",
+      "brand": "BYD",
+      "city": "马德里",
+      "name": "马德里BYD样本网点0",
+      "address": "演示地址 ES-0",
+      "outlet_type": "sales"
+    },
+    {
+      "outlet_id": "ES-BYD-1",
+      "country_code": "ES",
+      "brand": "BYD",
+      "city": "巴塞罗那",
+      "name": "巴塞罗那BYD样本网点1",
+      "address": "演示地址 ES-1",
+      "outlet_type": "sales"
+    },
+    {
+      "outlet_id": "ES-BYD-2",
+      "country_code": "ES",
+      "brand": "BYD",
+      "city": "马德里",
+      "name": "马德里BYD样本网点2",
+      "address": "演示地址 ES-2",
+      "outlet_type": "service"
+    },
+    {
+      "outlet_id": "ES-BYD-3",
+      "country_code": "ES",
+      "brand": "BYD",
+      "city": "瓦伦西亚",
+      "name": "瓦伦西亚BYD样本网点3",
+      "address": "演示地址 ES-3",
+      "outlet_type": "sales"
+    },
+    {
+      "outlet_id": "ES-MG-4",
+      "country_code": "ES",
+      "brand": "MG",
+      "city": "马德里",
+      "name": "马德里MG样本网点4",
+      "address": "演示地址 ES-4",
+      "outlet_type": "sales"
+    },
+    {
+      "outlet_id": "ES-MG-5",
+      "country_code": "ES",
+      "brand": "MG",
+      "city": "马德里",
+      "name": "马德里MG样本网点5",
+      "address": "演示地址 ES-5",
+      "outlet_type": "sales"
+    }
+  ]
+}
